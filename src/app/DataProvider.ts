@@ -14,7 +14,6 @@ import {
 } from "react-admin";
 
 import { REQUEST_URL } from "../shared/config/env";
-import { getHeaders } from "../shared/api/getHeaders";
 
 export const dataProvider: DataProvider = {
   getList: async (resource: string, params: GetListParams) => {
@@ -28,9 +27,7 @@ export const dataProvider: DataProvider = {
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`, {
-        headers: getHeaders(),
-      })
+      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`)
       .then(({ headers, json }) => ({
         data: json,
         total: parseInt(
@@ -42,9 +39,7 @@ export const dataProvider: DataProvider = {
 
   getOne: async (resource: string, params: GetOneParams) =>
     await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
-        headers: getHeaders(),
-      })
+      .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`)
       .then(({ json }) => ({ data: json })),
 
   getMany: async (resource: string, params: GetManyParams) => {
@@ -53,9 +48,7 @@ export const dataProvider: DataProvider = {
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`, {
-        headers: getHeaders(),
-      })
+      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`)
       .then(({ json }) => ({ data: json }));
   },
 
@@ -75,9 +68,7 @@ export const dataProvider: DataProvider = {
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`, {
-        headers: getHeaders(),
-      })
+      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`)
       .then(({ headers, json }) => ({
         data: json,
         total: parseInt(
@@ -92,7 +83,6 @@ export const dataProvider: DataProvider = {
       .fetchJson(`${REQUEST_URL}/${resource}`, {
         method: "POST",
         body: JSON.stringify(params.data),
-        headers: getHeaders(),
       })
       .then(
         ({ json }) =>
@@ -106,7 +96,6 @@ export const dataProvider: DataProvider = {
       .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
         method: "PUT",
         body: JSON.stringify(params.data),
-        headers: getHeaders(),
       })
       .then(({ json }) => ({ data: json })),
 
@@ -119,7 +108,6 @@ export const dataProvider: DataProvider = {
       .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`, {
         method: "PUT",
         body: JSON.stringify(params.data),
-        headers: getHeaders(),
       })
       .then(({ json }) => ({ data: json }));
   },
@@ -128,7 +116,6 @@ export const dataProvider: DataProvider = {
     await fetchUtils
       .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
         method: "DELETE",
-        headers: getHeaders(),
       })
       .then(({ json }) => ({ data: json })),
 
@@ -141,7 +128,6 @@ export const dataProvider: DataProvider = {
       .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`, {
         method: "PUT",
         body: JSON.stringify(params.ids),
-        headers: getHeaders(),
       })
       .then(({ json }) => ({ data: json }));
   },

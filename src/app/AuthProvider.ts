@@ -1,12 +1,11 @@
-import type { AuthProvider } from "react-admin";
+import { type AuthProvider } from "react-admin";
 import axios from "axios";
 
 import { REQUEST_URL } from "../shared/config/env";
-import { getHeaders } from "../shared/api/getHeaders";
 import { LocalStorageService } from "../shared/services/LocalStorageService";
 
 type LoginProps = {
-  email: string;
+  username: string;
   password: string;
 };
 
@@ -15,19 +14,19 @@ type CheckErrorProps = {
 };
 
 export const authProvider: AuthProvider = {
-  login: async ({ email, password }: LoginProps) => {
+  login: async ({ username, password }: LoginProps) => {
     try {
-      const response = await axios.post(
-        `${REQUEST_URL}auth/admin/sign-in`,
-        { email, password },
-        { headers: getHeaders() },
-      );
+      const response = await axios.post(`${REQUEST_URL}/auth/admin/sign-in`, {
+        email: username,
+        password,
+      });
 
       if (response.status < 200 || response.status >= 300) {
         throw new Error(response.statusText);
       }
 
       LocalStorageService.setToken(response.data);
+      LocalStorageService.setEmail(username);
     } catch (error: unknown) {
       console.log(error);
     }
@@ -39,7 +38,9 @@ export const authProvider: AuthProvider = {
   },
 
   checkAuth: async () =>
-    LocalStorageService.getToken() ? Promise.resolve() : Promise.reject(),
+    LocalStorageService.getToken() && LocalStorageService.getEmail()
+      ? Promise.resolve()
+      : Promise.reject(),
 
   checkError: async ({ status }: CheckErrorProps) => {
     if (status === 401 || status === 403) {
