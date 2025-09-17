@@ -1,5 +1,5 @@
 export const LocalStorageService = {
-  setToken: (token: string) => localStorage.setItem("token", token),
-  getToken: () => localStorage.getItem("token"),
-  removeToken: () => localStorage.removeItem("token"),
+  setToken: (token: string) => localStorage.setItem("accessToken", token),
+  getToken: () => localStorage.getItem("accessToken"),
+  removeToken: () => localStorage.removeItem("accessToken"),
 };

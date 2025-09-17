@@ -5,15 +5,21 @@ import { REQUEST_URL } from "../shared/config/env";
 import { getHeaders } from "../shared/api/getHeaders";
 import { LocalStorageService } from "../shared/services/LocalStorageService";
 
+type LoginProps = {
+  email: string;
+  password: string;
+};
+
+type CheckErrorProps = {
+  status: number;
+};
+
 export const authProvider: AuthProvider = {
-  login: async (params) => {
+  login: async ({ email, password }: LoginProps) => {
     try {
       const response = await axios.post(
         `${REQUEST_URL}auth/admin/sign-in`,
-        {
-          username: params.username,
-          password: params.password,
-        },
+        { email, password },
         { headers: getHeaders() },
       );
 
@@ -27,16 +33,16 @@ export const authProvider: AuthProvider = {
     }
   },
 
-  logout: () => {
+  logout: async () => {
     LocalStorageService.removeToken();
     return Promise.resolve();
   },
 
-  checkAuth: () =>
+  checkAuth: async () =>
     LocalStorageService.getToken() ? Promise.resolve() : Promise.reject(),
 
-  checkError: (error: { status: number }) => {
-    if (error.status === 401 || error.status === 403) {
+  checkError: async ({ status }: CheckErrorProps) => {
+    if (status === 401 || status === 403) {
       LocalStorageService.removeToken();
       return Promise.reject();
     }
