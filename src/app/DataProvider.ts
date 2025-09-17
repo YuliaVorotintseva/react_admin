@@ -15,7 +15,7 @@ import {
 
 import { REQUEST_URL } from "../shared/config/env";
 
-const dataProvider: DataProvider = {
+export const dataProvider: DataProvider = {
   getList: async (resource: string, params: GetListParams) => {
     const page = params.pagination?.page || 1;
     const perPage = params.pagination?.perPage || 10;
@@ -137,5 +137,3 @@ const dataProvider: DataProvider = {
       .then(({ json }) => ({ data: json }));
   },
 };
-
-export default dataProvider;
