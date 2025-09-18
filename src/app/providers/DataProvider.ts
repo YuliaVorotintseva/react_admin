@@ -13,7 +13,7 @@ import {
   type UpdateParams,
 } from "react-admin";
 
-import { REQUEST_URL } from "../shared/config/env";
+import { REQUEST_URL } from "../../shared/config/env";
 
 export const dataProvider: DataProvider = {
   getList: async (resource: string, params: GetListParams) => {

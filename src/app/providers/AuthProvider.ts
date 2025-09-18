@@ -1,8 +1,9 @@
 import { type AuthProvider } from "react-admin";
 import axios from "axios";
 
-import { REQUEST_URL } from "../shared/config/env";
-import { LocalStorageService } from "../shared/services/LocalStorageService";
+import { REQUEST_URL } from "../../shared/config/env";
+import { LocalStorageService } from "../../shared/services/LocalStorageService";
+import { getHeaders } from "../../shared/api/getHeaders";
 
 type LoginProps = {
   username: string;
@@ -16,19 +17,24 @@ type CheckErrorProps = {
 export const authProvider: AuthProvider = {
   login: async ({ username, password }: LoginProps) => {
     try {
-      const response = await axios.post(`${REQUEST_URL}/auth/admin/sign-in`, {
-        email: username,
-        password,
-      });
+      const response = await axios.post(
+        `${REQUEST_URL}/auth/admin/sign-in`,
+        {
+          email: username,
+          password,
+        },
+        { headers: getHeaders() },
+      );
 
       if (response.status < 200 || response.status >= 300) {
         throw new Error(response.statusText);
       }
 
-      LocalStorageService.setToken(response.data);
+      LocalStorageService.setToken(response.data["accessToken"]);
       LocalStorageService.setEmail(username);
     } catch (error: unknown) {
       console.log(error);
+      throw error;
     }
   },
 
@@ -45,6 +51,7 @@ export const authProvider: AuthProvider = {
   checkError: async ({ status }: CheckErrorProps) => {
     if (status === 401 || status === 403) {
       LocalStorageService.removeToken();
+      LocalStorageService.removeEmail();
       return Promise.reject();
     }
 
