@@ -14,32 +14,31 @@ import {
 } from "react-admin";
 
 import { REQUEST_URL } from "../../shared/config/env";
+import { getHeaders } from "../../shared/api/getHeaders";
 
 export const dataProvider: DataProvider = {
   getList: async (resource: string, params: GetListParams) => {
-    const page = params.pagination?.page || 1;
-    const perPage = params.pagination?.perPage || 10;
-
-    const query = {
-      sort: JSON.stringify([params.sort?.field, params.sort?.order]),
-      range: JSON.stringify([(page - 1) * perPage, page * perPage - 1]),
-      filter: JSON.stringify(params.filter),
+    const query: Record<string, string> = {
+      page: params.pagination?.page.toString() || "1",
+      limit: params.pagination?.perPage.toString() || "20",
+      order: params.sort?.order || "ASC",
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`)
-      .then(({ headers, json }) => ({
-        data: json,
-        total: parseInt(
-          headers.get("Content-Range")?.split("/").pop() || "0",
-          10,
-        ),
+      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
+        headers: new Headers(getHeaders()),
+      })
+      .then(({ json }) => ({
+        data: json.data,
+        total: json.meta.total,
       }));
   },
 
   getOne: async (resource: string, params: GetOneParams) =>
     await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`)
+      .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
+        headers: new Headers(getHeaders()),
+      })
       .then(({ json }) => ({ data: json })),
 
   getMany: async (resource: string, params: GetManyParams) => {
@@ -48,7 +47,9 @@ export const dataProvider: DataProvider = {
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`)
+      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
+        headers: new Headers(getHeaders()),
+      })
       .then(({ json }) => ({ data: json }));
   },
 
@@ -58,23 +59,19 @@ export const dataProvider: DataProvider = {
   ) => {
     const { page, perPage } = params.pagination;
 
-    const query = {
-      sort: JSON.stringify([params.sort?.field, params.sort?.order]),
-      range: JSON.stringify([(page - 1) * perPage, page * perPage - 1]),
-      filter: JSON.stringify({
-        ...params.filter,
-        [params.target]: params.id,
-      }),
+    const query: Record<string, string> = {
+      page: page.toString() || "1",
+      limit: perPage.toString() || "20",
+      order: params.sort?.order || "ASC",
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`)
-      .then(({ headers, json }) => ({
+      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
+        headers: new Headers(getHeaders()),
+      })
+      .then(({ json }) => ({
         data: json,
-        total: parseInt(
-          headers.get("Content-Range")?.split("/").pop() || "0",
-          10,
-        ),
+        total: json.meta.total,
       }));
   },
 
@@ -83,6 +80,7 @@ export const dataProvider: DataProvider = {
       .fetchJson(`${REQUEST_URL}/${resource}`, {
         method: "POST",
         body: JSON.stringify(params.data),
+        headers: new Headers(getHeaders()),
       })
       .then(
         ({ json }) =>
@@ -94,8 +92,12 @@ export const dataProvider: DataProvider = {
   update: async (resource: string, params: UpdateParams) =>
     await fetchUtils
       .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
-        method: "PUT",
-        body: JSON.stringify(params.data),
+        method: "PATCH",
+        body: JSON.stringify({
+          name: params.data.name,
+          description: params.data.description,
+        }),
+        headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({ data: json })),
 
@@ -105,9 +107,10 @@ export const dataProvider: DataProvider = {
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`, {
+      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
         method: "PUT",
         body: JSON.stringify(params.data),
+        headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({ data: json }));
   },
@@ -116,6 +119,7 @@ export const dataProvider: DataProvider = {
     await fetchUtils
       .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
         method: "DELETE",
+        headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({ data: json })),
 
@@ -125,9 +129,10 @@ export const dataProvider: DataProvider = {
     };
 
     return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${JSON.stringify(query)}`, {
-        method: "PUT",
+      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
+        method: "DELETE",
         body: JSON.stringify(params.ids),
+        headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({ data: json }));
   },
