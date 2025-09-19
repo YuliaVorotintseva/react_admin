@@ -7,8 +7,6 @@ import {
   useRedirect,
 } from "react-admin";
 
-import type { DepartmentDto } from "../../../shared/types/types";
-
 type ConfirmDeleteModalProps = {
   resource: string;
 };
@@ -16,7 +14,7 @@ type ConfirmDeleteModalProps = {
 export const ConfirmDeleteModal: FC<ConfirmDeleteModalProps> = ({
   resource,
 }) => {
-  const record: DepartmentDto | undefined = useRecordContext();
+  const record = useRecordContext();
   const [deleteOne, { isLoading }] = useDelete();
   const [isOpen, setIsOpen] = useState(false);
   const redirect = useRedirect();
@@ -32,7 +30,7 @@ export const ConfirmDeleteModal: FC<ConfirmDeleteModalProps> = ({
         id: record.id,
         previousData: record,
       });
-      notify("Отдел удален", { type: "success" });
+      notify("Удаление прошло успешно", { type: "success" });
       redirect(`/${resource}`);
     } catch (error: unknown) {
       notify(`При удалении произошла ошибка: ${error}`, { type: "error" });
@@ -60,7 +58,7 @@ export const ConfirmDeleteModal: FC<ConfirmDeleteModalProps> = ({
             Подтверждение удаления
           </Typography>
           <Typography>
-            {`Вы вы уверены, что хотите удалить отдел ${record?.name}?`}
+            {`Вы вы уверены, что хотите удалить запись ${record?.name}?`}
           </Typography>
           <Box
             sx={{

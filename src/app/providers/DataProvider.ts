@@ -15,6 +15,7 @@ import {
 
 import { REQUEST_URL } from "../../shared/config/env";
 import { getHeaders } from "../../shared/api/getHeaders";
+import { getRequestBody } from "./getRequestBody";
 
 export const dataProvider: DataProvider = {
   getList: async (resource: string, params: GetListParams) => {
@@ -79,7 +80,7 @@ export const dataProvider: DataProvider = {
     await fetchUtils
       .fetchJson(`${REQUEST_URL}/${resource}`, {
         method: "POST",
-        body: JSON.stringify(params.data),
+        body: getRequestBody(resource, params),
         headers: new Headers(getHeaders()),
       })
       .then(
@@ -93,10 +94,7 @@ export const dataProvider: DataProvider = {
     await fetchUtils
       .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
         method: "PATCH",
-        body: JSON.stringify({
-          name: params.data.name,
-          description: params.data.description,
-        }),
+        body: getRequestBody(resource, params),
         headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({ data: json })),

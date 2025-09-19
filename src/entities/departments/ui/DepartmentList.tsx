@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { Datagrid, EditButton, List, TextField } from "react-admin";
 
-import { ConfirmDeleteModal } from "./ConfirmDeleteModal";
+import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
 
 export const DepartmentList: FC = (props) => (
   <List {...props}>

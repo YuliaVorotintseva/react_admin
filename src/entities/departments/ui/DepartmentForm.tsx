@@ -19,7 +19,7 @@ export const DepartmentForm: FC<DepartmentFormProps> = ({ isEdit }) => {
 
   return (
     <SimpleForm
-      defaultValues={{ ...record }}
+      record={{ ...record }}
       toolbar={
         <Toolbar>
           <SaveButton />
@@ -35,7 +35,7 @@ export const DepartmentForm: FC<DepartmentFormProps> = ({ isEdit }) => {
       />
       <TextInput
         source="description"
-        label="Описание"
+        label="Описание отдела"
         rows={3}
         validate={required()}
         multiline
