@@ -6,6 +6,9 @@ import { DepartmentList } from "./entities/departments/ui/DepartmentList";
 import { DepartmentCreator } from "./entities/departments/ui/DepartmentCreator";
 import { DepartmentEditor } from "./entities/departments/ui/DepartmentEditor";
 import { LoginPage } from "./pages/login/ui/LoginPage";
+import { RoleList } from "./entities/roles/ui/RoleList";
+import { RoleCreator } from "./entities/roles/ui/RoleCreator";
+import { RoleEditor } from "./entities/roles/ui/RoleEditor";
 
 const App = () => (
   <Admin
@@ -18,6 +21,12 @@ const App = () => (
       list={DepartmentList}
       create={DepartmentCreator}
       edit={DepartmentEditor}
+    />
+    <Resource
+      name="roles"
+      list={RoleList}
+      create={RoleCreator}
+      edit={RoleEditor}
     />
   </Admin>
 );
