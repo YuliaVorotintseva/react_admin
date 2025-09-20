@@ -1,6 +1,6 @@
-import type { FC } from "react";
+import { useState, type FC } from "react";
 import {
-  DeleteButton,
+  Button,
   required,
   SaveButton,
   SelectArrayInput,
@@ -11,6 +11,7 @@ import {
   useRecordContext,
 } from "react-admin";
 import type { RightDto } from "../../../shared/types/types";
+import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
 
 type RoleFormProps = {
   isEdit: boolean;
@@ -18,6 +19,8 @@ type RoleFormProps = {
 
 export const RoleForm: FC<RoleFormProps> = ({ isEdit }) => {
   const record = useRecordContext();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const rights: Array<RightDto> = [
     { name: "Создание пользователя" },
     { name: "Просмотр данных пользователя" },
@@ -34,49 +37,63 @@ export const RoleForm: FC<RoleFormProps> = ({ isEdit }) => {
   ];
 
   return (
-    <SimpleForm
-      record={{ ...record }}
-      toolbar={
-        <Toolbar>
-          <SaveButton />
-          {isEdit && <DeleteButton />}
-        </Toolbar>
-      }
-    >
-      <TextInput
-        source="name"
-        label="Название"
-        validate={required()}
-        fullWidth
-      />
-      <TextInput
-        source="description"
-        label="Описание"
-        validate={required()}
-        multiline
-        rows={3}
-        fullWidth
-      />
-      <SelectArrayInput
-        source="rights"
-        label="Права"
-        choices={rights}
-        optionText="name"
-        optionValue="name"
-        format={(selectedRights: RightDto[]) =>
-          Array.isArray(selectedRights)
-            ? selectedRights.map((right) => right.name).filter(Boolean)
-            : []
+    <>
+      <SimpleForm
+        record={{ ...record }}
+        toolbar={
+          <Toolbar sx={{ display: "flex", flexDirection: "row", gap: "50px" }}>
+            <SaveButton />
+            {isEdit && (
+              <Button color="error" onClick={() => setIsModalOpen(true)}>
+                Удалить
+              </Button>
+            )}
+          </Toolbar>
         }
-        parse={(selectedNames: string[]) =>
-          selectedNames
-            .map((name) => rights.find((right) => right.name === name))
-            .filter(Boolean)
-        }
-        validate={required()}
-        fullWidth
-      />
-      {isEdit && <TextField source="createdAt" label="Дата создания" />}
-    </SimpleForm>
+      >
+        <TextInput
+          source="name"
+          label="Название"
+          validate={required()}
+          fullWidth
+        />
+        <TextInput
+          source="description"
+          label="Описание"
+          validate={required()}
+          multiline
+          rows={3}
+          fullWidth
+        />
+        <SelectArrayInput
+          source="rights"
+          label="Права"
+          choices={rights}
+          optionText="name"
+          optionValue="name"
+          format={(selectedRights: RightDto[]) =>
+            Array.isArray(selectedRights)
+              ? selectedRights.map((right) => right.name).filter(Boolean)
+              : []
+          }
+          parse={(selectedNames: string[]) =>
+            selectedNames
+              .map((name) => rights.find((right) => right.name === name))
+              .filter(Boolean)
+          }
+          validate={required()}
+          fullWidth
+        />
+        {isEdit && <TextField source="createdAt" label="Дата создания" />}
+      </SimpleForm>
+      {isModalOpen && (
+        <ConfirmDeleteModal
+          resource="roles"
+          record={record}
+          isModalOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+        />
+      )}
+    </>
   );
 };
