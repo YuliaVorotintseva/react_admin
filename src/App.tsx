@@ -9,9 +9,11 @@ import { LoginPage } from "./pages/login/ui/LoginPage";
 import { RoleList } from "./entities/roles/ui/RoleList";
 import { RoleCreator } from "./entities/roles/ui/RoleCreator";
 import { RoleEditor } from "./entities/roles/ui/RoleEditor";
+import { MainLayout } from "./layouts/MainLayout/ui/MainLayout";
 
 const App = () => (
   <Admin
+    layout={MainLayout}
     dataProvider={dataProvider}
     authProvider={authProvider}
     loginPage={LoginPage}
