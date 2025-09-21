@@ -1,9 +1,10 @@
 import { type AuthProvider } from "react-admin";
 import axios from "axios";
 
-import { REQUEST_URL } from "../../shared/config/env";
 import { LocalStorageService } from "../../shared/services/LocalStorageService";
 import { getHeaders } from "../../shared/api/getHeaders";
+import { REQUEST_URL } from "../../shared/config/env";
+import { ROUTES } from "../../shared/config/routes";
 
 type LoginProps = {
   username: string;
@@ -18,7 +19,7 @@ export const authProvider: AuthProvider = {
   login: async ({ username, password }: LoginProps) => {
     try {
       const response = await axios.post(
-        `${REQUEST_URL}/auth/admin/sign-in`,
+        `${REQUEST_URL}/${ROUTES.AUTH}`,
         {
           email: username,
           password,

@@ -40,18 +40,20 @@ export const dataProvider: DataProvider = {
       .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
         headers: new Headers(getHeaders()),
       })
-      .then(({ json }) => ({ data: json })),
+      .then(({ json }) => ({ data: json.data })),
 
   getMany: async (resource: string, params: GetManyParams) => {
-    const query = {
-      filter: JSON.stringify({ id: params.ids }),
-    };
+    const responses = await Promise.all(
+      params.ids.map((id) =>
+        fetchUtils.fetchJson(`${REQUEST_URL}/${resource}/${id}`, {
+          headers: new Headers(getHeaders()),
+        }),
+      ),
+    );
 
-    return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
-        headers: new Headers(getHeaders()),
-      })
-      .then(({ json }) => ({ data: json }));
+    return {
+      data: responses.map(({ json }) => json.data),
+    };
   },
 
   getManyReference: async (
@@ -71,7 +73,7 @@ export const dataProvider: DataProvider = {
         headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({
-        data: json,
+        data: json.data,
         total: json.meta.total,
       }));
   },
@@ -97,20 +99,22 @@ export const dataProvider: DataProvider = {
         body: getRequestBody(resource, params),
         headers: new Headers(getHeaders()),
       })
-      .then(({ json }) => ({ data: json })),
+      .then(({ json }) => ({ data: json.data })),
 
   updateMany: async (resource: string, params: UpdateManyParams) => {
-    const query = {
-      filter: JSON.stringify({ id: params.ids }),
-    };
+    const responses = await Promise.all(
+      params.ids.map((id) =>
+        fetchUtils.fetchJson(`${REQUEST_URL}/${resource}/${id}`, {
+          method: "PATCH",
+          body: JSON.stringify(params.data),
+          headers: new Headers(getHeaders()),
+        }),
+      ),
+    );
 
-    return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
-        method: "PUT",
-        body: JSON.stringify(params.data),
-        headers: new Headers(getHeaders()),
-      })
-      .then(({ json }) => ({ data: json }));
+    return {
+      data: responses.map(({ json }) => json.data),
+    };
   },
 
   delete: async (resource: string, params: DeleteParams) =>
@@ -122,16 +126,17 @@ export const dataProvider: DataProvider = {
       .then(({ json }) => ({ data: json })),
 
   deleteMany: async (resource: string, params: DeleteManyParams) => {
-    const query = {
-      filter: JSON.stringify({ id: params.ids }),
-    };
+    const responses = await Promise.all(
+      params.ids.map((id) =>
+        fetchUtils.fetchJson(`${REQUEST_URL}/${resource}/${id}`, {
+          method: "DELETE",
+          headers: new Headers(getHeaders()),
+        }),
+      ),
+    );
 
-    return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
-        method: "DELETE",
-        body: JSON.stringify(params.ids),
-        headers: new Headers(getHeaders()),
-      })
-      .then(({ json }) => ({ data: json }));
+    return {
+      data: responses.map(({ json }) => json.data),
+    };
   },
 };
