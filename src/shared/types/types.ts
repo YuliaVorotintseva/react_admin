@@ -33,3 +33,8 @@ export interface UserDto {
   documents: Array<string>;
   additionalInformation: string;
 }
+
+export interface DocumentDto {
+  url: string;
+  key: string;
+}
