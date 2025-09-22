@@ -99,7 +99,7 @@ export const dataProvider: DataProvider = {
         body: getRequestBody(resource, params),
         headers: new Headers(getHeaders()),
       })
-      .then(({ json }) => ({ data: json.data })),
+      .then(({ json }) => ({ data: json })),
 
   updateMany: async (resource: string, params: UpdateManyParams) => {
     const responses = await Promise.all(

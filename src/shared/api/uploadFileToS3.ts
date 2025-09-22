@@ -20,8 +20,7 @@ export const uploadFileToS3 = async (file: File, bucketFolder: string) => {
 
   const { url, fileKey } = response.json;
 
-  await axios.put(url, {
-    body: file,
+  await axios.put(url, file, {
     headers: getHeaders(file.type),
   });
 

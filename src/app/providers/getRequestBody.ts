@@ -27,9 +27,11 @@ export const getRequestBody = (
         dateOfBirth: params.data.dateOfBirth,
         roleId: params.data.roleId,
         avatarKey: params.data.avatarKey,
-        documents: (params.data.documents as Array<DocumentDto>).map(
-          (document) => document.key,
-        ),
+        documents: params.data.documents
+          ? (params.data.documents as Array<DocumentDto>).map(
+              (document) => document.key,
+            )
+          : [],
         additionalInformation: params.data.additionalInformation,
       });
     default:

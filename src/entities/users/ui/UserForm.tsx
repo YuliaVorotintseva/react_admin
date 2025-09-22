@@ -15,8 +15,9 @@ import {
   useRecordContext,
 } from "react-admin";
 
-import { UploadDocument } from "./UploadDocument";
 import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
+import { UploadDocument } from "./UploadDocument";
+import { UploadAvatar } from "./UploadAvatar";
 
 type UserFormProps = {
   isEdit: boolean;
@@ -41,6 +42,7 @@ export const UserForm: FC<UserFormProps> = ({ isEdit = false }) => {
           </Toolbar>
         }
       >
+        <UploadAvatar isEdit />
         <TextInput source="email" label="email" fullWidth />
         <TextInput source="firstName" label="Имя пользователя" fullWidth />
         <TextInput source="lastName" label="Фамилия пользователя" fullWidth />
