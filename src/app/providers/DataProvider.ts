@@ -40,7 +40,7 @@ export const dataProvider: DataProvider = {
       .fetchJson(`${REQUEST_URL}/${resource}/${params.id}`, {
         headers: new Headers(getHeaders()),
       })
-      .then(({ json }) => ({ data: json.data })),
+      .then(({ json }) => ({ data: json })),
 
   getMany: async (resource: string, params: GetManyParams) => {
     const responses = await Promise.all(
@@ -52,7 +52,7 @@ export const dataProvider: DataProvider = {
     );
 
     return {
-      data: responses.map(({ json }) => json.data),
+      data: responses.map(({ json }) => json),
     };
   },
 
