@@ -1,8 +1,5 @@
 import { type FC, useState, useRef } from "react";
 import {
-  useRecordContext,
-  useDataProvider,
-  useRefresh,
   useNotify,
   useInput,
   TextInput,
@@ -14,17 +11,10 @@ import AvatarEditor from "react-avatar-editor";
 
 import { uploadFileToS3 } from "../../../shared/api/uploadFileToS3";
 
-type UploadAvatarProps = {
-  isEdit: boolean;
-};
-
-export const UploadAvatar: FC<UploadAvatarProps> = ({ isEdit }) => {
+export const UploadAvatar: FC = () => {
   const [image, setImage] = useState<File | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const editorRef = useRef<AvatarEditor>(null);
-  const record = useRecordContext();
-  const dataProvider = useDataProvider();
-  const refresh = useRefresh();
   const notify = useNotify();
 
   const {
@@ -62,19 +52,6 @@ export const UploadAvatar: FC<UploadAvatarProps> = ({ isEdit }) => {
         onChangeUrl(url);
         onChangeKey(key);
 
-        if (isEdit && record?.id) {
-          await dataProvider.update("users", {
-            id: record.id,
-            data: { ...record, avatarUrl: url, avatarKey: key },
-            previousData: record,
-          });
-
-          notify("Аватар обновлен", { type: "success" });
-          refresh();
-        } else {
-          notify("Аватар загружен", { type: "info" });
-        }
-
         setIsOpen(false);
       } catch (error: unknown) {
         console.log(error);
@@ -88,9 +65,7 @@ export const UploadAvatar: FC<UploadAvatarProps> = ({ isEdit }) => {
       <TextInput source="avatarKey" type="hidden" />
 
       <Box mb={2}>
-        {avatarUrl && (
-          <ImageField source="avatarUrl" title="Аватар" sx={{ mb: 1 }} />
-        )}
+        {avatarUrl && <ImageField source="avatarUrl" title="Аватар" />}
         <Button variant="outlined" onClick={() => setIsOpen(true)}>
           {avatarUrl ? "Изменить аватар" : "Загрузить аватар"}
         </Button>

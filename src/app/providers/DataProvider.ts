@@ -25,6 +25,15 @@ export const dataProvider: DataProvider = {
       order: params.sort?.order || "ASC",
     };
 
+    if (params.filter) {
+      Object.keys(params.filter).forEach((key) => {
+        const value = params.filter[key];
+        if (value !== undefined && value !== null && value !== "") {
+          query[key] = String(value);
+        }
+      });
+    }
+
     return await fetchUtils
       .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
         headers: new Headers(getHeaders()),

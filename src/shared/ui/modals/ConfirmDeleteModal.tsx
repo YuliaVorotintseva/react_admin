@@ -18,6 +18,9 @@ export const ConfirmDeleteModal: FC<ConfirmDeleteModalProps> = ({
   const [deleteOne, { isLoading }] = useDelete();
   const redirect = useRedirect();
   const notify = useNotify();
+  const recordName = record?.name
+    ? record.name
+    : `${record?.firstName} ${record?.lastName}`;
 
   const handleDelete = async () => {
     if (!record || !record.id) {
@@ -59,7 +62,7 @@ export const ConfirmDeleteModal: FC<ConfirmDeleteModalProps> = ({
           Подтверждение удаления
         </Typography>
         <Typography>
-          {`Вы вы уверены, что хотите удалить запись ${record?.name}?`}
+          {`Вы вы уверены, что хотите удалить запись ${recordName}?`}
         </Typography>
         <Box
           sx={{

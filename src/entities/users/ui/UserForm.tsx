@@ -42,7 +42,7 @@ export const UserForm: FC<UserFormProps> = ({ isEdit = false }) => {
           </Toolbar>
         }
       >
-        <UploadAvatar isEdit />
+        <UploadAvatar />
         <TextInput source="email" label="email" fullWidth />
         <TextInput source="firstName" label="Имя пользователя" fullWidth />
         <TextInput source="lastName" label="Фамилия пользователя" fullWidth />

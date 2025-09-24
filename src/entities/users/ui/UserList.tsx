@@ -7,7 +7,10 @@ import {
   ImageField,
   Labeled,
   List,
+  ReferenceInput,
+  SelectInput,
   TextField,
+  TextInput,
   useRecordContext,
   type RaRecord,
 } from "react-admin";
@@ -48,9 +51,22 @@ export const UserList: FC = (props) => {
     setRecordToDelete(record);
   };
 
+  const userFilters = [
+    <TextInput
+      key="lastName"
+      source="lastName"
+      label="Поиск по имени"
+      placeholder="Фамилия пользователя"
+      alwaysOn
+    />,
+    <ReferenceInput source="roleId" reference="roles" label="Роль">
+      <SelectInput optionText="name" optionValue="id" />
+    </ReferenceInput>,
+  ];
+
   return (
     <>
-      <List {...props}>
+      <List {...props} filters={userFilters}>
         <Datagrid>
           <TextField source="id" />
           <EmailField source="email" label="email" />
