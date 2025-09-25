@@ -55,12 +55,12 @@ export const UserList: FC = (props) => {
     <TextInput
       key="lastName"
       source="lastName"
-      label="Поиск по имени"
+      label="Поиск по фамилии"
       placeholder="Фамилия пользователя"
       alwaysOn
     />,
     <ReferenceInput source="roleId" reference="roles" label="Роль">
-      <SelectInput optionText="name" optionValue="id" />
+      <SelectInput optionText="name" optionValue="name" />
     </ReferenceInput>,
   ];
 

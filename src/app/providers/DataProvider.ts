@@ -16,33 +16,18 @@ import {
 import { REQUEST_URL } from "../../shared/config/env";
 import { getHeaders } from "../../shared/api/getHeaders";
 import { getRequestBody } from "./getRequestBody";
+import { getQuery } from "./getQuery";
 
 export const dataProvider: DataProvider = {
-  getList: async (resource: string, params: GetListParams) => {
-    const query: Record<string, string> = {
-      page: params.pagination?.page.toString() || "1",
-      limit: params.pagination?.perPage.toString() || "20",
-      order: params.sort?.order || "ASC",
-    };
-
-    if (params.filter) {
-      Object.keys(params.filter).forEach((key) => {
-        const value = params.filter[key];
-        if (value !== undefined && value !== null && value !== "") {
-          query[key] = String(value);
-        }
-      });
-    }
-
-    return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
+  getList: async (resource: string, params: GetListParams) =>
+    await fetchUtils
+      .fetchJson(`${REQUEST_URL}/${resource}?${getQuery(resource, params)}`, {
         headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({
         data: json.data,
         total: json.meta.total,
-      }));
-  },
+      })),
 
   getOne: async (resource: string, params: GetOneParams) =>
     await fetchUtils
@@ -65,27 +50,15 @@ export const dataProvider: DataProvider = {
     };
   },
 
-  getManyReference: async (
-    resource: string,
-    params: GetManyReferenceParams,
-  ) => {
-    const { page, perPage } = params.pagination;
-
-    const query: Record<string, string> = {
-      page: page.toString() || "1",
-      limit: perPage.toString() || "20",
-      order: params.sort?.order || "ASC",
-    };
-
-    return await fetchUtils
-      .fetchJson(`${REQUEST_URL}/${resource}?${new URLSearchParams(query)}`, {
+  getManyReference: async (resource: string, params: GetManyReferenceParams) =>
+    await fetchUtils
+      .fetchJson(`${REQUEST_URL}/${resource}?${getQuery(resource, params)}`, {
         headers: new Headers(getHeaders()),
       })
       .then(({ json }) => ({
         data: json.data,
         total: json.meta.total,
-      }));
-  },
+      })),
 
   create: async (resource: string, params: CreateParams) =>
     await fetchUtils
