@@ -9,14 +9,10 @@ export const getQuery = (resource: string, params: GetListParams) => {
     order: params.sort?.order || "ASC",
   };
 
-  if (resource === ROUTES.USERS && params.filter) {
+  if (resource === ROUTES.USERS && params.filter.length > 0) {
     Object.keys(params.filter).forEach((key) => {
       const value = params.filter[key];
-      if (key === "roleId") {
-        query["roleName"] = String(value);
-      } else {
-        query[key] = String(value);
-      }
+      query[key] = String(value);
     });
   }
 
