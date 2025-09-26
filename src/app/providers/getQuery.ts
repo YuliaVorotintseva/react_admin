@@ -9,10 +9,12 @@ export const getQuery = (resource: string, params: GetListParams) => {
     order: params.sort?.order || "ASC",
   };
 
-  if (resource === ROUTES.USERS && params.filter.length > 0) {
+  if (resource === ROUTES.USERS && params.filter) {
     Object.keys(params.filter).forEach((key) => {
       const value = params.filter[key];
-      query[key] = String(value);
+      if (value !== undefined && value !== null && value !== "") {
+        query[key] = String(value);
+      }
     });
   }
 
