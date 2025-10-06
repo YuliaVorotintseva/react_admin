@@ -1,5 +1,6 @@
 import { useState, type FC } from "react";
 import {
+  Button,
   Datagrid,
   EditButton,
   List,
@@ -7,19 +8,13 @@ import {
   type RaRecord,
 } from "react-admin";
 
-import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
-import { DeleteButton } from "../../../shared/ui/buttons/DeleteButton";
+import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
 
 export const DepartmentList: FC = (props) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [recordToDelete, setRecordToDelete] = useState<RaRecord | undefined>(
     undefined,
   );
-
-  const handleOnModalOpen = (record: RaRecord) => {
-    setIsModalOpen(true);
-    setRecordToDelete(record);
-  };
 
   return (
     <>
@@ -29,7 +24,9 @@ export const DepartmentList: FC = (props) => {
           <TextField source="name" label="Название" />
           <TextField source="description" label="Описание" />
           <EditButton />
-          <DeleteButton onModalOpen={handleOnModalOpen} />
+          <Button color="error" onClick={() => setIsModalOpen(true)}>
+            Удалить
+          </Button>
         </Datagrid>
       </List>
       {isModalOpen && (

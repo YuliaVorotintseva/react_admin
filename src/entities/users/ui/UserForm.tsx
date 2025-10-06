@@ -15,7 +15,7 @@ import {
   useRecordContext,
 } from "react-admin";
 
-import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
+import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
 import { UploadDocument } from "./UploadDocument";
 import { UploadAvatar } from "./UploadAvatar";
 

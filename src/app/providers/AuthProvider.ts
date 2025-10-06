@@ -1,7 +1,10 @@
 import { type AuthProvider } from "react-admin";
 import axios from "axios";
 
-import { LocalStorageService } from "../../shared/services/LocalStorageService";
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "../../shared/services/LocalStorageService";
 import { getHeaders } from "../../shared/api/getHeaders";
 import { REQUEST_URL } from "../../shared/config/env";
 import { ROUTES } from "../../shared/config/routes";
@@ -31,8 +34,11 @@ export const authProvider: AuthProvider = {
         throw new Error(response.statusText);
       }
 
-      LocalStorageService.setToken(response.data["accessToken"]);
-      LocalStorageService.setEmail(username);
+      LocalStorageService.set(
+        LocalStorageServiceKeys.ACCESS_TOKEN,
+        response.data[LocalStorageServiceKeys.ACCESS_TOKEN],
+      );
+      LocalStorageService.set(LocalStorageServiceKeys.EMAIL, username);
     } catch (error: unknown) {
       console.log(error);
       throw error;
@@ -40,19 +46,20 @@ export const authProvider: AuthProvider = {
   },
 
   logout: async () => {
-    LocalStorageService.removeToken();
+    LocalStorageService.remove(LocalStorageServiceKeys.ACCESS_TOKEN);
     return Promise.resolve();
   },
 
   checkAuth: async () =>
-    LocalStorageService.getToken() && LocalStorageService.getEmail()
+    LocalStorageService.get(LocalStorageServiceKeys.ACCESS_TOKEN) &&
+    LocalStorageService.get(LocalStorageServiceKeys.EMAIL)
       ? Promise.resolve()
       : Promise.reject(),
 
   checkError: async ({ status }: CheckErrorProps) => {
     if (status === 401 || status === 403) {
-      LocalStorageService.removeToken();
-      LocalStorageService.removeEmail();
+      LocalStorageService.remove(LocalStorageServiceKeys.ACCESS_TOKEN);
+      LocalStorageService.remove(LocalStorageServiceKeys.EMAIL);
       return Promise.reject();
     }
 

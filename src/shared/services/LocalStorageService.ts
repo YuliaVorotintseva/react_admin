@@ -1,8 +1,14 @@
+export const LocalStorageServiceKeys = {
+  ACCESS_TOKEN: "accessToken",
+  EMAIL: "email",
+};
+
+export type LocalStorageServiceKeysType =
+  (typeof LocalStorageServiceKeys)[keyof typeof LocalStorageServiceKeys];
+
 export const LocalStorageService = {
-  setToken: (token: string) => localStorage.setItem("accessToken", token),
-  getToken: () => localStorage.getItem("accessToken"),
-  removeToken: () => localStorage.removeItem("accessToken"),
-  setEmail: (email: string) => localStorage.setItem("email", email),
-  getEmail: () => localStorage.getItem("email"),
-  removeEmail: () => localStorage.removeItem("email"),
+  set: (key: LocalStorageServiceKeysType, value: string) =>
+    localStorage.setItem(key, value),
+  get: (key: LocalStorageServiceKeysType) => localStorage.getItem(key),
+  remove: (key: LocalStorageServiceKeysType) => localStorage.removeItem(key),
 };

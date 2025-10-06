@@ -1,7 +1,10 @@
-import { LocalStorageService } from "../services/LocalStorageService";
+import {
+  LocalStorageService,
+  LocalStorageServiceKeys,
+} from "../services/LocalStorageService";
 
 export const getHeaders = (contentType: string = "application/json") => {
-  const token = LocalStorageService.getToken();
+  const token = LocalStorageService.get(LocalStorageServiceKeys.ACCESS_TOKEN);
 
   const headers: Record<string, string> = {
     "Content-Type": contentType,

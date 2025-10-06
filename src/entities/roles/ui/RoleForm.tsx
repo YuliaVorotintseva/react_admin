@@ -11,7 +11,7 @@ import {
   useRecordContext,
 } from "react-admin";
 import type { RightDto } from "../../../shared/types/types";
-import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
+import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
 
 type RoleFormProps = {
   isEdit: boolean;

@@ -1,6 +1,7 @@
 import { useState, type FC } from "react";
 import { Chip } from "@mui/material";
 import {
+  Button,
   Datagrid,
   EditButton,
   List,
@@ -9,9 +10,8 @@ import {
   type RaRecord,
 } from "react-admin";
 
-import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
+import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
 import type { RightDto } from "../../../shared/types/types";
-import { DeleteButton } from "../../../shared/ui/buttons/DeleteButton";
 
 const RightsField: FC = () => {
   const record = useRecordContext();
@@ -40,11 +40,6 @@ export const RoleList: FC = (props) => {
     undefined,
   );
 
-  const handleOnModalOpen = (record: RaRecord) => {
-    setIsModalOpen(true);
-    setRecordToDelete(record);
-  };
-
   return (
     <>
       <List {...props}>
@@ -54,7 +49,9 @@ export const RoleList: FC = (props) => {
           <TextField source="description" label="Описание роли" />
           <RightsField />
           <EditButton />
-          <DeleteButton onModalOpen={handleOnModalOpen} />
+          <Button color="error" onClick={() => setIsModalOpen(true)}>
+            Удалить
+          </Button>
         </Datagrid>
       </List>
       {isModalOpen && (

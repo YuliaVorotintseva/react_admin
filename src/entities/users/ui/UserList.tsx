@@ -1,5 +1,6 @@
 import { useState, type FC } from "react";
 import {
+  Button,
   Datagrid,
   DateField,
   EditButton,
@@ -15,8 +16,7 @@ import {
   type RaRecord,
 } from "react-admin";
 
-import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
-import { DeleteButton } from "../../../shared/ui/buttons/DeleteButton";
+import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
 import type { DocumentDto } from "../../../shared/types/types";
 
 const DocumentsField: FC = () => {
@@ -45,11 +45,6 @@ export const UserList: FC = (props) => {
   const [recordToDelete, setRecordToDelete] = useState<RaRecord | undefined>(
     undefined,
   );
-
-  const handleOnModalOpen = (record: RaRecord) => {
-    setIsModalOpen(true);
-    setRecordToDelete(record);
-  };
 
   const userFilters = [
     <TextInput
@@ -87,7 +82,9 @@ export const UserList: FC = (props) => {
           />
 
           <EditButton />
-          <DeleteButton onModalOpen={handleOnModalOpen} />
+          <Button color="error" onClick={() => setIsModalOpen(true)}>
+            Удалить
+          </Button>
         </Datagrid>
       </List>
       {isModalOpen && (

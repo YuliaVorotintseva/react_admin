@@ -10,7 +10,7 @@ import {
   useRecordContext,
 } from "react-admin";
 
-import { ConfirmDeleteModal } from "../../../shared/ui/modals/ConfirmDeleteModal";
+import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
 
 type DepartmentFormProps = {
   isEdit: boolean;
