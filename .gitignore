@@ -1,17 +1,6 @@
-# Logs
-logs
-*.log
-yarn-debug.log*
-yarn-error.log*
-
-**/api-types.ts
-**/__generated__
+wwwroot/*.js
 node_modules
+src/shared/types/api/generated
+typings
 dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea/*
+.env

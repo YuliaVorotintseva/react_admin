@@ -6,7 +6,7 @@ import {
   LocalStorageServiceKeys,
 } from "../../shared/services/LocalStorageService";
 import { getHeaders } from "../../shared/api/getHeaders";
-import { REQUEST_URL } from "../../shared/config/env";
+import { ENV } from "../../shared/config/env";
 import { ROUTES } from "../../shared/config/routes";
 
 type LoginProps = {
@@ -22,7 +22,7 @@ export const authProvider: AuthProvider = {
   login: async ({ username, password }: LoginProps) => {
     try {
       const response = await axios.post(
-        `${REQUEST_URL}/${ROUTES.AUTH}`,
+        `${ENV.apiUrl}/${ROUTES.AUTH}`,
         {
           email: username,
           password,

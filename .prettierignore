@@ -2,3 +2,4 @@
 build
 coverage
 node_modules
+src/shared/types/api/generated

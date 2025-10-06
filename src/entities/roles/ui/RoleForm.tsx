@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useState, FC } from "react";
 import {
   Button,
   required,
@@ -10,8 +10,8 @@ import {
   Toolbar,
   useRecordContext,
 } from "react-admin";
-import type { RightDto } from "../../../shared/types/types";
 import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
+import { RightDto } from "../../../shared/types/types";
 
 type RoleFormProps = {
   isEdit: boolean;

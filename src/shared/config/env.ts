@@ -1,1 +1,3 @@
-export const REQUEST_URL = "https://internship-react-admin.purrweb.net";
+export const ENV = {
+  apiUrl: process.env.NEXT_PUBLIC_API_URL,
+};

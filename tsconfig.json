@@ -1,7 +1,23 @@
 {
-  "files": [],
+  "compilerOptions": {
+    "declaration": true,
+    "target": "es5",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "dist",
+    "lib": ["es6", "dom"],
+    "typeRoots": ["node_modules/@types"],
+    "jsx": "react-jsx"
+  },
+  "exclude": [
+    "dist",
+    "node_modules",
+    "src/shared/types/api/generated",
+    "**/*.config.*"
+  ],
   "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    {
+      "path": "./tsconfig.node.json"
+    }
   ]
 }
