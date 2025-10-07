@@ -1,3 +1,3 @@
 export const ENV = {
-  apiUrl: process.env.REQUEST_URL,
+  apiUrl: "https://internship-react-admin.purrweb.net/",
 };

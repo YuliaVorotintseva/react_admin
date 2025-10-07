@@ -7,7 +7,7 @@ import {
   FileInput,
 } from "react-admin";
 import { Button, Box, Modal, Typography } from "@mui/material";
-import * as AvatarEditor from "react-avatar-editor";
+import AvatarEditor from "react-avatar-editor";
 
 import { uploadFileToS3 } from "../../../shared/api/uploadFileToS3";
 

@@ -1,7 +1,7 @@
 import type { CreateParams, UpdateParams } from "react-admin";
 
 import { ROUTES } from "../../shared/config/routes";
-import { DocumentDto, RightDto } from "../../shared/types/types";
+import type { DocumentDto, RightDto } from "../../shared/types/types";
 
 export const getRequestBody = (
   resource: string,
