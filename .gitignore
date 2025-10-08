@@ -1,6 +1,6 @@
 wwwroot/*.js
 node_modules
-src/shared/types/api/generated
+src/shared/types/api
 typings
 dist
 .env
