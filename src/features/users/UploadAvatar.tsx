@@ -9,7 +9,7 @@ import {
 import { Button, Box, Modal, Typography } from "@mui/material";
 import AvatarEditor from "react-avatar-editor";
 
-import { uploadFileToS3 } from "../../../shared/api/uploadFileToS3";
+import { uploadFileToS3 } from "../../shared/api/uploadFileToS3";
 
 export const UploadAvatar: FC = () => {
   const [image, setImage] = useState<File | null>(null);

@@ -2,17 +2,15 @@ import { Admin, Resource } from "react-admin";
 
 import { dataProvider } from "./providers/DataProvider";
 import { authProvider } from "./providers/AuthProvider";
-import { DepartmentList } from "../entities/departments/ui/DepartmentList";
-import { DepartmentCreator } from "../entities/departments/ui/DepartmentCreator";
-import { DepartmentEditor } from "../entities/departments/ui/DepartmentEditor";
 import { LoginPage } from "../pages/login/ui/LoginPage";
-import { RoleList } from "../entities/roles/ui/RoleList";
-import { RoleCreator } from "../entities/roles/ui/RoleCreator";
-import { RoleEditor } from "../entities/roles/ui/RoleEditor";
 import { MainLayout } from "../layouts/MainLayout/ui/MainLayout";
-import { UserList } from "../entities/users/ui/UserList";
-import { UserCreator } from "../entities/users/ui/UserCreator";
-import { UserEditor } from "../entities/users/ui/UserEditor";
+import {
+  DepartmentCreator,
+  DepartmentEditor,
+  DepartmentList,
+} from "../pages/departments";
+import { RoleCreator, RoleEditor, RoleList } from "../pages/roles";
+import { UserCreator, UserEditor, UserList } from "../pages/users";
 
 const App = () => (
   <Admin

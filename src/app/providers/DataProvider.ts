@@ -16,7 +16,7 @@ import {
 import { ENV } from "../../shared/config/env";
 import { getHeaders } from "../../shared/api/getHeaders";
 import { getRequestBody } from "./getRequestBody";
-import { getQuery } from "./getQuery";
+import { getQuery } from "../../shared/utils/getQuery";
 
 export const dataProvider: DataProvider = {
   getList: async (resource: string, params: GetListParams) =>

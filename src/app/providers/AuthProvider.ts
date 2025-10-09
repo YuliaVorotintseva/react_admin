@@ -30,10 +30,6 @@ export const authProvider: AuthProvider = {
         { headers: getHeaders() },
       );
 
-      if (response.status < 200 || response.status >= 300) {
-        throw new Error(response.statusText);
-      }
-
       LocalStorageService.set(
         LocalStorageServiceKeys.ACCESS_TOKEN,
         response.data[LocalStorageServiceKeys.ACCESS_TOKEN],

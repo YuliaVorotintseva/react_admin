@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { Edit } from "react-admin";
 
-import { UserForm } from "./UserForm";
+import { UserForm } from "../user-form/UserForm";
 
 export const UserEditor: FC = (props) => (
   <Edit {...props}>

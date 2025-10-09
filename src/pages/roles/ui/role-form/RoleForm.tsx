@@ -8,18 +8,45 @@ import {
   TextField,
   TextInput,
   Toolbar,
+  useDelete,
+  useNotify,
   useRecordContext,
+  useRedirect,
 } from "react-admin";
-import { ConfirmDeleteModal } from "../../../features/modals/ConfirmDeleteModal";
-import type { RightDto } from "../../../shared/types/types";
+
+import { ROUTES } from "../../../../shared/config/routes";
+import type { RightDto } from "../../../../shared/types/types";
+import { ConfirmActionModal } from "../../../../shared/ui/modals/ConfirmActionModal";
 
 type RoleFormProps = {
-  isEdit: boolean;
+  isEdit?: boolean;
 };
 
 export const RoleForm: FC<RoleFormProps> = ({ isEdit }) => {
-  const record = useRecordContext();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [deleteOne, { isLoading }] = useDelete();
+  const record = useRecordContext();
+  const redirect = useRedirect();
+  const notify = useNotify();
+
+  const handleDelete = async () => {
+    if (!record || !record.id) {
+      return;
+    }
+
+    try {
+      await deleteOne("roles", {
+        id: record.id,
+        previousData: record,
+      });
+      notify("Удаление прошло успешно", { type: "success" });
+      redirect(`/${ROUTES.ROLES}`);
+    } catch (error: unknown) {
+      notify(`При удалении произошла ошибка: ${error}`, { type: "error" });
+    } finally {
+      setIsModalOpen(false);
+    }
+  };
 
   const rights: Array<RightDto> = [
     { name: "Создание пользователя" },
@@ -44,7 +71,11 @@ export const RoleForm: FC<RoleFormProps> = ({ isEdit }) => {
           <Toolbar sx={{ display: "flex", flexDirection: "row", gap: "50px" }}>
             <SaveButton />
             {isEdit && (
-              <Button color="error" onClick={() => setIsModalOpen(true)}>
+              <Button
+                color="error"
+                disabled={isLoading}
+                onClick={() => setIsModalOpen(true)}
+              >
                 Удалить
               </Button>
             )}
@@ -87,11 +118,12 @@ export const RoleForm: FC<RoleFormProps> = ({ isEdit }) => {
         {isEdit && <TextField source="createdAt" label="Дата создания" />}
       </SimpleForm>
       {isModalOpen && (
-        <ConfirmDeleteModal
-          resource="roles"
-          record={record}
+        <ConfirmActionModal
+          headerText="Подтверждение удаления"
+          mainText={`Вы уверены, что хотите удалить запись ${record?.name}`}
           isModalOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
+          handleAction={handleDelete}
         />
       )}
     </>

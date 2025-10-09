@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { FileField, FileInput, useInput, useNotify } from "react-admin";
 
-import { uploadFileToS3 } from "../../../shared/api/uploadFileToS3";
+import { uploadFileToS3 } from "../../shared/api/uploadFileToS3";
 
 export const UploadDocument: FC = () => {
   const {
