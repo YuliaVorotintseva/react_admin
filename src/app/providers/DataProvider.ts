@@ -17,6 +17,7 @@ import { ENV } from "../../shared/config/env";
 import { getHeaders } from "../../shared/api/getHeaders";
 import { getRequestBody } from "./getRequestBody";
 import { getQuery } from "../../shared/utils/getQuery";
+import { getIdsByRoleNames } from "../../shared/utils/getIdsByRoleNames";
 
 export const dataProvider: DataProvider = {
   getList: async (resource: string, params: GetListParams) =>
@@ -37,8 +38,9 @@ export const dataProvider: DataProvider = {
       .then(({ json }) => ({ data: json })),
 
   getMany: async (resource: string, params: GetManyParams) => {
+    const ids = await getIdsByRoleNames(resource, params);
     const responses = await Promise.all(
-      params.ids.map((id) =>
+      ids.map((id) =>
         fetchUtils.fetchJson(`${ENV.apiUrl}/${resource}/${id}`, {
           headers: new Headers(getHeaders()),
         }),

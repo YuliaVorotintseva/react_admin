@@ -47,7 +47,7 @@ export const UserList: FC = (props) => {
       alwaysOn
     />,
     <ReferenceInput source="roleName" reference="roles" label="Роль">
-      <SelectInput optionText="name" optionValue="name" />
+      <SelectInput optionValue="name" />
     </ReferenceInput>,
   ];
 
