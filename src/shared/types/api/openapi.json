@@ -1,0 +1,1062 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "tags": ["App"]
+      }
+    },
+    "/auth/admin/sign-in": {
+      "post": {
+        "operationId": "AuthController_adminSignIn",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AdminSignInDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Используйте этот запрос, чтоб получить access токен для дальнейших запросов как Администратор. Время жизни токена 24 часа.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSignInResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Администратора с такой почтой нет или неправильно был введен пароль"
+          }
+        },
+        "summary": "Авторизоваться как администатор используя e-mail и пароль",
+        "tags": ["[Authorization Routes]"]
+      }
+    },
+    "/departments": {
+      "get": {
+        "operationId": "DepartmentController_getAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "nullable": true,
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "nullable": true,
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "nullable": true,
+              "default": "ASC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Пагинированный список департаментов",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedDepartmentDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Получить все департаменты",
+        "tags": ["[Department Routes]"]
+      },
+      "post": {
+        "operationId": "DepartmentController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateDepartmentDto" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Департамент создан",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DepartmentDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Добавить департамент",
+        "tags": ["[Department Routes]"]
+      }
+    },
+    "/departments/{id}": {
+      "get": {
+        "operationId": "DepartmentController_getById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Департамент",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DepartmentDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Департамент по такому ID не найден" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Получить департамент по ID",
+        "tags": ["[Department Routes]"]
+      },
+      "delete": {
+        "operationId": "DepartmentController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Департамент удален" },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Департамент по такому ID не найден" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Удалить департамент",
+        "tags": ["[Department Routes]"]
+      },
+      "patch": {
+        "operationId": "DepartmentController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateDepartmentDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Департамент обновлен" },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Департамент по такому ID не найден" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Обновить данные департамента",
+        "tags": ["[Department Routes]"]
+      }
+    },
+    "/files/get-presigned-url": {
+      "post": {
+        "description": "Сделайте PUT-запрос на URL, который вернет этот энд-поинт, указывая файловый буфер в качестве тела запроса, чтобы загрузить файл на S3.",
+        "operationId": "FileController_getPresignedUrl",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GetPresignedUrlDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Подписанный URL и файловый ключ",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FilePresignedUrlDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Получить подписанный URL",
+        "tags": ["[Files Routes]"]
+      }
+    },
+    "/roles": {
+      "get": {
+        "operationId": "RoleController_getAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "nullable": true,
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "nullable": true,
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "nullable": true,
+              "default": "ASC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Пагинированный список ролей",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginatedRoleDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Получить все роли",
+        "tags": ["[Role Routes]"]
+      },
+      "post": {
+        "operationId": "RoleController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateRoleDto" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Роль создана",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Добавить роль",
+        "tags": ["[Role Routes]"]
+      }
+    },
+    "/roles/{id}": {
+      "get": {
+        "operationId": "RoleController_getById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Роль",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Получить роль по ID",
+        "tags": ["[Role Routes]"]
+      },
+      "delete": {
+        "operationId": "RoleController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Роль удалена" },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Роль по такому ID не найдена" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Удалить роль",
+        "tags": ["[Role Routes]"]
+      },
+      "patch": {
+        "operationId": "RoleController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateRoleDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Роль обновлена",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Роль по такому ID не найдена" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Обновить данные роли",
+        "tags": ["[Role Routes]"]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "UserController_getAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "nullable": true,
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "nullable": true,
+              "default": 20,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "nullable": true,
+              "default": "ASC",
+              "type": "string",
+              "enum": ["ASC", "DESC"]
+            }
+          },
+          {
+            "name": "roleName",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "firstName",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "lastName",
+            "required": false,
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Пагинированный список пользователей",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PaginatedUserDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Получить всех пользователей",
+        "tags": ["[Users Routes]"]
+      },
+      "post": {
+        "operationId": "UserController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateUserDto" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Пользователь добавлен",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Роль по такому ID не найдена" },
+          "409": {
+            "description": "Пользователь с такой почтой уже зарегистрирован"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Добавить пользователя",
+        "tags": ["[Users Routes]"]
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "operationId": "UserController_getById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Пользователь",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserDto" }
+              }
+            }
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Получить пользователя по ID",
+        "tags": ["[Users Routes]"]
+      },
+      "delete": {
+        "operationId": "UserController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Пользователь удален" },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Пользователь по такому ID не найден" }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Удалить пользователя",
+        "tags": ["[Users Routes]"]
+      },
+      "patch": {
+        "operationId": "UserController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateUserDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Обновить данные пользователя.\n    \nБудут сохранены только те документы, ключи которых указаны в массиве во время отправки запроса.\n    \nЧтобы не обновлять документы, не отправляйте этот параметр ни с какими значениями.\n    \nЧтобы удалить какой-то параметр, отправляйте null"
+          },
+          "401": {
+            "description": "Не авторизован. Попробуйте авторизоваться снова."
+          },
+          "404": { "description": "Пользователь по такому ID не найден" },
+          "409": {
+            "description": "Пользователь с такой почтой уже зарегистрирован"
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Обновить данные пользователя",
+        "tags": ["[Users Routes]"]
+      }
+    }
+  },
+  "info": {
+    "title": "Internship React Admin API",
+    "description": "\n\n      ВНИМАНИЕ\n      Во всех запросах есть описание. Следуйте инструкциям в запросах.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" }
+    },
+    "schemas": {
+      "AdminSignInDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "admin@purrweb.com",
+            "description": "E-mail админа"
+          },
+          "password": {
+            "type": "string",
+            "example": "12345678",
+            "description": "Пароль админа"
+          }
+        },
+        "required": ["email", "password"]
+      },
+      "AdminSignInResponseDto": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1...",
+            "description": "JWT access токен. Добавь его в заголовок 'Authorization' для энд-поинтов, которые требуют авторизации. Время жизни токена - 24 часа."
+          }
+        },
+        "required": ["accessToken"]
+      },
+      "PaginationMetaDto": {
+        "type": "object",
+        "properties": {
+          "total": { "type": "integer", "minimum": 0 },
+          "pageCount": { "type": "integer", "minimum": 1 },
+          "page": { "type": "integer", "minimum": 1, "default": 1 },
+          "limit": { "type": "integer", "minimum": 1, "default": 20 }
+        },
+        "required": ["total", "pageCount", "page", "limit"]
+      },
+      "DepartmentDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Дата создания департамента"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Дата обновления департамента"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название департамента",
+            "example": "Маркетинг"
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание департамента"
+          }
+        },
+        "required": ["id", "createdAt", "updatedAt", "name", "description"]
+      },
+      "PaginatedDepartmentDto": {
+        "type": "object",
+        "properties": {
+          "meta": { "$ref": "#/components/schemas/PaginationMetaDto" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DepartmentDto" }
+          }
+        },
+        "required": ["meta", "data"]
+      },
+      "CreateDepartmentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Название департамента",
+            "example": "Маркетинг"
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание департамента"
+          }
+        },
+        "required": ["name", "description"]
+      },
+      "UpdateDepartmentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Название департамента",
+            "example": "Маркетинг"
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание департамента"
+          }
+        }
+      },
+      "GetPresignedUrlDto": {
+        "type": "object",
+        "properties": {
+          "extension": {
+            "oneOf": [
+              {
+                "enum": [
+                  "png",
+                  "apng",
+                  "avif",
+                  "gif",
+                  "jpg",
+                  "jpeg",
+                  "jfif",
+                  "svg",
+                  "webp",
+                  "bmp",
+                  "ico",
+                  "cur",
+                  "tif",
+                  "tiff"
+                ],
+                "example": "jpg",
+                "description": "Расширение файла картинки"
+              },
+              {
+                "enum": [
+                  "doc",
+                  "docx",
+                  "xls",
+                  "xlsx",
+                  "ppt",
+                  "pptx",
+                  "csv",
+                  "odf",
+                  "ods",
+                  "odp",
+                  "rtf",
+                  "pdf",
+                  "txt",
+                  "xml",
+                  "json",
+                  "htm",
+                  "html",
+                  "djvu",
+                  "md",
+                  "png",
+                  "apng",
+                  "avif",
+                  "gif",
+                  "jpg",
+                  "jpeg",
+                  "jfif",
+                  "svg",
+                  "webp",
+                  "bmp",
+                  "ico",
+                  "cur",
+                  "tif",
+                  "tiff"
+                ],
+                "example": "pdf",
+                "description": "Расширение файла документа"
+              }
+            ]
+          },
+          "bucketFolder": {
+            "type": "string",
+            "enum": ["documents", "images"],
+            "example": "images",
+            "description": "Папка в S3, в которую будет сохранен файл"
+          }
+        },
+        "required": ["extension", "bucketFolder"]
+      },
+      "FilePresignedUrlDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://backend-react-s3.storage.yandexcloud.net/12da91ee-a1ca-40c7-9b3e-d7fc7ed61711.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=YCAJEDAMAw53twoNbRh4WBLUq%2F20241217%2Fru-central1%2Fs3%2Faws4_request&X-Amz-Date=20241217T051414Z&X-Amz-Expires=900&X-Amz-Signature=81c309574e70669125f61e4cbddaf6f2a78e406aa0eb2da91ff5dc7a2bf9bf78&X-Amz-SignedHeaders=host&x-id=PutObject",
+            "description": "Подписанная ссылка. Используйте её чтобы залить файл через PUT-запрос по этому URL, указывая файловый буфер в качестве тела запроса. Можно убрать query-параметры из этой ссылки после загрузки чтобы получить полный URL в качестве превью загруженного файла (полезно если это картинка) до того как операция обновления произойдёт."
+          },
+          "fileKey": {
+            "type": "string",
+            "example": "images/12da91ee-a1ca-40c7-9b3e-d7fc7ed61711.jpg",
+            "description": "S3-ключ к файлу. Используйте его как параметр \"avatarKey\" или среди массива \"documents\" в контроллере пользователей после загрузки файла через PUT-запрос чтобы присвоить новый ресурс."
+          }
+        },
+        "required": ["url", "fileKey"]
+      },
+      "RoleDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Дата создания роли"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Дата обновления роли"
+          },
+          "name": {
+            "type": "string",
+            "description": "Название роли",
+            "example": "Пользователь"
+          },
+          "description": { "type": "string", "description": "Описание роли" },
+          "rights": {
+            "example": [{ "name": "Менять данные аккаунта" }],
+            "description": "Права роли",
+            "type": "array",
+            "items": { "type": "array" }
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "updatedAt",
+          "name",
+          "description",
+          "rights"
+        ]
+      },
+      "PaginatedRoleDto": {
+        "type": "object",
+        "properties": {
+          "meta": { "$ref": "#/components/schemas/PaginationMetaDto" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RoleDto" }
+          }
+        },
+        "required": ["meta", "data"]
+      },
+      "CreateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Название роли",
+            "example": "Пользователь"
+          },
+          "description": { "type": "string", "description": "Описание роли" },
+          "rights": {
+            "example": [{ "name": "Менять данные аккаунта" }],
+            "description": "Права роли",
+            "type": "array",
+            "items": { "type": "array" }
+          }
+        },
+        "required": ["name", "description", "rights"]
+      },
+      "UpdateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Название роли",
+            "example": "Пользователь"
+          },
+          "description": { "type": "string", "description": "Описание роли" },
+          "rights": {
+            "example": [{ "name": "Менять данные аккаунта" }],
+            "description": "Права роли",
+            "type": "array",
+            "items": { "type": "array" }
+          }
+        }
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Дата создания пользователя"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Дата обновления пользователя"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "user@email.com",
+            "description": "E-mail пользователя"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "John",
+            "description": "Имя пользователя"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Doe",
+            "description": "Фамилия пользователя"
+          },
+          "dateOfBirth": {
+            "format": "date-time",
+            "type": "string",
+            "example": "1968-04-21",
+            "description": "Дата рождения пользователя. Вводится в формате ISO-8601."
+          },
+          "roleId": { "type": "string", "format": "uuid" },
+          "avatarKey": {
+            "type": "string",
+            "example": "images/12da91ee-a1ca-40c7-9b3e-d7fc7ed61711.jpg",
+            "description": "S3-ключ к изображению аватарки"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://backend-react-s3.storage.yandexcloud.net/images/12da91ee-a1ca-40c7-9b3e-d7fc7ed61711.jpg",
+            "description": "Полный URL к изображению аватарки"
+          },
+          "documents": {
+            "example": ["documents/affb4149-13a9-496e-ae5f-b94c388ddbd1.pdf"],
+            "description": "S3-ключи к файлам документов",
+            "type": "array",
+            "items": { "type": "array" }
+          },
+          "additionalInformation": {
+            "type": "string",
+            "description": "Дополнительная информация о пользователе"
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "updatedAt",
+          "email",
+          "firstName",
+          "lastName",
+          "dateOfBirth",
+          "roleId"
+        ]
+      },
+      "PaginatedUserDto": {
+        "type": "object",
+        "properties": {
+          "meta": { "$ref": "#/components/schemas/PaginationMetaDto" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/UserDto" }
+          }
+        },
+        "required": ["meta", "data"]
+      },
+      "CreateUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "user@email.com",
+            "description": "E-mail пользователя"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "John",
+            "description": "Имя пользователя"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Doe",
+            "description": "Фамилия пользователя"
+          },
+          "dateOfBirth": {
+            "format": "date-time",
+            "type": "string",
+            "example": "1968-04-21",
+            "description": "Дата рождения пользователя. Вводится в формате ISO-8601."
+          },
+          "roleId": { "type": "string", "format": "uuid" },
+          "avatarKey": {
+            "type": "string",
+            "example": "images/12da91ee-a1ca-40c7-9b3e-d7fc7ed61711.jpg",
+            "description": "S3-ключ к изображению аватарки"
+          },
+          "documents": {
+            "example": ["documents/affb4149-13a9-496e-ae5f-b94c388ddbd1.pdf"],
+            "description": "S3-ключи к файлам документов",
+            "type": "array",
+            "items": { "type": "array" }
+          },
+          "additionalInformation": {
+            "type": "string",
+            "description": "Дополнительная информация о пользователе"
+          }
+        },
+        "required": ["email", "firstName", "lastName", "dateOfBirth", "roleId"]
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "user@email.com",
+            "description": "E-mail пользователя"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Jim",
+            "description": "Имя пользователя"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Jones",
+            "description": "Фамилия пользователя"
+          },
+          "dateOfBirth": {
+            "format": "date-time",
+            "type": "string",
+            "example": "1968-04-21",
+            "description": "Дата рождения пользователя. Вводится в формате ISO-8601."
+          },
+          "roleId": { "type": "string", "format": "uuid" },
+          "avatarKey": {
+            "type": "string",
+            "example": "images/12da91ee-a1ca-40c7-9b3e-d7fc7ed61711.jpg",
+            "description": "S3-ключ к изображению аватарки"
+          },
+          "documents": {
+            "example": ["documents/affb4149-13a9-496e-ae5f-b94c388ddbd1.pdf"],
+            "description": "S3-ключи к файлам документов",
+            "type": "array",
+            "items": { "type": "array" }
+          },
+          "additionalInformation": {
+            "type": "string",
+            "description": "Дополнительная информация о пользователе"
+          }
+        }
+      }
+    }
+  }
+}

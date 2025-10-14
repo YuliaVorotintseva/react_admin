@@ -14,6 +14,9 @@
     "lint:eslint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "lint:prettier:fix": "prettier --write .",
     "lint:stylelint:fix": "stylelint \"src/**/*.css\" --fix",
+    "openapi:download": "dotenv -e .env -- bash -c 'curl \"$OPENAPI_URL\" -o ./src/shared/types/api/openapi.json'",
+    "openapi:generate": "openapi-generator-cli generate -i ./src/shared/types/api/openapi.json -g typescript-axios --skip-validate-spec --enable-post-process-file -o ./src/shared/types/api/generated",
+    "openapi": "yarn openapi:download && yarn openapi:generate",
     "prepare": "husky",
     "typecheck": "tsc --noEmit"
   },
@@ -27,17 +30,23 @@
     ]
   },
   "dependencies": {
+    "@mui/material": "^7.3.2",
     "axios": "^1.12.2",
     "react": "^19.1.1",
     "react-admin": "^5.11.2",
+    "react-avatar-editor": "^13.0.2",
     "react-dom": "^19.1.1",
-    "react-image-crop": "^11.0.10"
+    "react-hook-form": "^7.62.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
+    "@openapitools/openapi-generator-cli": "^2.24.0",
+    "@types/node": "^24.7.0",
     "@types/react": "^19.1.10",
+    "@types/react-avatar-editor": "^13.0.4",
     "@types/react-dom": "^19.1.7",
-    "@vitejs/plugin-react": "^5.0.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "dotenv-cli": "^10.0.0",
     "eslint": "^9.33.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
